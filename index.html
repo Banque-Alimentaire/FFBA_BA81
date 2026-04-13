@@ -10,6 +10,7 @@
         <link rel="stylesheet" href="css/L.Control.Layers.Tree.css">
         <link rel="stylesheet" href="css/qgis2web.css">
         <link rel="stylesheet" href="css/fontawesome-all.min.css">
+        <link rel="stylesheet" href="css/leaflet-search.css">
         <style>
         html, body, #map {
             width: 100%;
@@ -34,22 +35,26 @@
         <script src="js/rbush.min.js"></script>
         <script src="js/labelgun.min.js"></script>
         <script src="js/labels.js"></script>
+        <script src="js/leaflet-search.js"></script>
         <script src="data/Communes_1.js"></script>
         <script src="data/Rgion_2.js"></script>
         <script src="data/EPCI_3.js"></script>
-        <script src="data/Indicedeprcaritalimentaire_4.js"></script>
-        <script src="data/Tauxdepauvret_5.js"></script>
-        <script src="data/Communescouvertesparuneaidealimentaire_6.js"></script>
-        <script src="data/Associationspartenaires_7.js"></script>
-        <script src="data/Secourscatholique_8.js"></script>
-        <script src="data/Croixrouge_9.js"></script>
-        <script src="data/Dpartement_10.js"></script>
-        <script src="data/Antennes_11.js"></script>
-        <script src="data/BA81_12.js"></script>
+        <script src="data/Densitcommunale_4.js"></script>
+        <script src="data/Indicedeprcaritalimentaire_5.js"></script>
+        <script src="data/Tauxdepauvret_6.js"></script>
+        <script src="data/Communescouvertesparuneaidealimentaire_7.js"></script>
+        <script src="data/RestosduCoeur_8.js"></script>
+        <script src="data/SecoursPopulaire_9.js"></script>
+        <script src="data/Associationspartenaires_10.js"></script>
+        <script src="data/Secourscatholique_11.js"></script>
+        <script src="data/Croixrouge_12.js"></script>
+        <script src="data/Dpartement_13.js"></script>
+        <script src="data/Antennes_14.js"></script>
+        <script src="data/BA81_15.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:28, minZoom:1
-        }).fitBounds([[43.21488288092201,0.9382908432669144],[44.256799093641796,3.924802994076221]]);
+        }).fitBounds([[43.12978916157663,1.4136465712722368],[43.91402606358212,3.653530684378662]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/tomchadwin/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -103,7 +108,7 @@
         function pop_Communes_1(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
-                        <td class="visible-with-data" id="NOM" colspan="2"><strong>NOM</strong><br />' + (feature.properties['NOM'] !== null ? autolinker.link(String(feature.properties['NOM']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td colspan="2">' + (feature.properties['NOM'] !== null ? autolinker.link(String(feature.properties['NOM']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -217,7 +222,131 @@
         });
         bounds_group.addLayer(layer_EPCI_3);
         map.addLayer(layer_EPCI_3);
-        function pop_Indicedeprcaritalimentaire_4(feature, layer) {
+        function pop_Densitcommunale_4(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['NOM'] !== null ? autolinker.link(String(feature.properties['NOM']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['gridens7'] !== null ? autolinker.link(String(feature.properties['gridens7']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Densitcommunale_4_0(feature) {
+            switch(String(feature.properties['gridens7'])) {
+                case '2':
+                    return {
+                pane: 'pane_Densitcommunale_4',
+                opacity: 1,
+                color: 'rgba(247,247,247,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,127,0,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '3':
+                    return {
+                pane: 'pane_Densitcommunale_4',
+                opacity: 1,
+                color: 'rgba(247,247,247,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,234,70,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '4':
+                    return {
+                pane: 'pane_Densitcommunale_4',
+                opacity: 1,
+                color: 'rgba(247,247,247,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(191,11,92,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '5':
+                    return {
+                pane: 'pane_Densitcommunale_4',
+                opacity: 1,
+                color: 'rgba(247,247,247,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(251,154,153,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '6':
+                    return {
+                pane: 'pane_Densitcommunale_4',
+                opacity: 1,
+                color: 'rgba(247,247,247,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(25,198,156,1.0)',
+                interactive: true,
+            }
+                    break;
+                case '7':
+                    return {
+                pane: 'pane_Densitcommunale_4',
+                opacity: 1,
+                color: 'rgba(247,247,247,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(156,232,178,1.0)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Densitcommunale_4');
+        map.getPane('pane_Densitcommunale_4').style.zIndex = 404;
+        map.getPane('pane_Densitcommunale_4').style['mix-blend-mode'] = 'normal';
+        var layer_Densitcommunale_4 = new L.geoJson(json_Densitcommunale_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Densitcommunale_4',
+            layerName: 'layer_Densitcommunale_4',
+            pane: 'pane_Densitcommunale_4',
+            onEachFeature: pop_Densitcommunale_4,
+            style: style_Densitcommunale_4_0,
+        });
+        bounds_group.addLayer(layer_Densitcommunale_4);
+        map.addLayer(layer_Densitcommunale_4);
+        function pop_Indicedeprcaritalimentaire_5(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['NOM'] !== null ? autolinker.link(String(feature.properties['NOM']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -233,11 +362,11 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Indicedeprcaritalimentaire_4_0(feature) {
+        function style_Indicedeprcaritalimentaire_5_0(feature) {
             switch(String(feature.properties['81_synthetique_08-04-2024_jenks_cut_nat'])) {
                 case '1 - Le plus bas':
                     return {
-                pane: 'pane_Indicedeprcaritalimentaire_4',
+                pane: 'pane_Indicedeprcaritalimentaire_5',
                 opacity: 1,
                 color: 'rgba(82,82,82,1.0)',
                 dashArray: '',
@@ -252,7 +381,7 @@
                     break;
                 case '2 - Bas':
                     return {
-                pane: 'pane_Indicedeprcaritalimentaire_4',
+                pane: 'pane_Indicedeprcaritalimentaire_5',
                 opacity: 1,
                 color: 'rgba(82,82,82,1.0)',
                 dashArray: '',
@@ -267,7 +396,7 @@
                     break;
                 case '3 - Moyen':
                     return {
-                pane: 'pane_Indicedeprcaritalimentaire_4',
+                pane: 'pane_Indicedeprcaritalimentaire_5',
                 opacity: 1,
                 color: 'rgba(82,82,82,1.0)',
                 dashArray: '',
@@ -282,7 +411,7 @@
                     break;
                 case '4 - Elevé':
                     return {
-                pane: 'pane_Indicedeprcaritalimentaire_4',
+                pane: 'pane_Indicedeprcaritalimentaire_5',
                 opacity: 1,
                 color: 'rgba(82,82,82,1.0)',
                 dashArray: '',
@@ -297,7 +426,7 @@
                     break;
                 case '5 - Le plus élevé':
                     return {
-                pane: 'pane_Indicedeprcaritalimentaire_4',
+                pane: 'pane_Indicedeprcaritalimentaire_5',
                 opacity: 1,
                 color: 'rgba(82,82,82,1.0)',
                 dashArray: '',
@@ -312,21 +441,21 @@
                     break;
             }
         }
-        map.createPane('pane_Indicedeprcaritalimentaire_4');
-        map.getPane('pane_Indicedeprcaritalimentaire_4').style.zIndex = 404;
-        map.getPane('pane_Indicedeprcaritalimentaire_4').style['mix-blend-mode'] = 'normal';
-        var layer_Indicedeprcaritalimentaire_4 = new L.geoJson(json_Indicedeprcaritalimentaire_4, {
+        map.createPane('pane_Indicedeprcaritalimentaire_5');
+        map.getPane('pane_Indicedeprcaritalimentaire_5').style.zIndex = 405;
+        map.getPane('pane_Indicedeprcaritalimentaire_5').style['mix-blend-mode'] = 'normal';
+        var layer_Indicedeprcaritalimentaire_5 = new L.geoJson(json_Indicedeprcaritalimentaire_5, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Indicedeprcaritalimentaire_4',
-            layerName: 'layer_Indicedeprcaritalimentaire_4',
-            pane: 'pane_Indicedeprcaritalimentaire_4',
-            onEachFeature: pop_Indicedeprcaritalimentaire_4,
-            style: style_Indicedeprcaritalimentaire_4_0,
+            dataVar: 'json_Indicedeprcaritalimentaire_5',
+            layerName: 'layer_Indicedeprcaritalimentaire_5',
+            pane: 'pane_Indicedeprcaritalimentaire_5',
+            onEachFeature: pop_Indicedeprcaritalimentaire_5,
+            style: style_Indicedeprcaritalimentaire_5_0,
         });
-        bounds_group.addLayer(layer_Indicedeprcaritalimentaire_4);
-        map.addLayer(layer_Indicedeprcaritalimentaire_4);
-        function pop_Tauxdepauvret_5(feature, layer) {
+        bounds_group.addLayer(layer_Indicedeprcaritalimentaire_5);
+        map.addLayer(layer_Indicedeprcaritalimentaire_5);
+        function pop_Tauxdepauvret_6(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['NOM'] !== null ? autolinker.link(String(feature.properties['NOM']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -342,10 +471,10 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Tauxdepauvret_5_0(feature) {
+        function style_Tauxdepauvret_6_0(feature) {
             if (feature.properties['Taux_de_pauvrete'] >= 5.000000 && feature.properties['Taux_de_pauvrete'] <= 9.000000 ) {
                 return {
-                pane: 'pane_Tauxdepauvret_5',
+                pane: 'pane_Tauxdepauvret_6',
                 opacity: 1,
                 color: 'rgba(247,247,247,1.0)',
                 dashArray: '',
@@ -360,7 +489,7 @@
             }
             if (feature.properties['Taux_de_pauvrete'] >= 9.000000 && feature.properties['Taux_de_pauvrete'] <= 12.600000 ) {
                 return {
-                pane: 'pane_Tauxdepauvret_5',
+                pane: 'pane_Tauxdepauvret_6',
                 opacity: 1,
                 color: 'rgba(247,247,247,1.0)',
                 dashArray: '',
@@ -375,7 +504,7 @@
             }
             if (feature.properties['Taux_de_pauvrete'] >= 12.600000 && feature.properties['Taux_de_pauvrete'] <= 16.100000 ) {
                 return {
-                pane: 'pane_Tauxdepauvret_5',
+                pane: 'pane_Tauxdepauvret_6',
                 opacity: 1,
                 color: 'rgba(247,247,247,1.0)',
                 dashArray: '',
@@ -390,7 +519,7 @@
             }
             if (feature.properties['Taux_de_pauvrete'] >= 16.100000 && feature.properties['Taux_de_pauvrete'] <= 20.200000 ) {
                 return {
-                pane: 'pane_Tauxdepauvret_5',
+                pane: 'pane_Tauxdepauvret_6',
                 opacity: 1,
                 color: 'rgba(247,247,247,1.0)',
                 dashArray: '',
@@ -405,7 +534,7 @@
             }
             if (feature.properties['Taux_de_pauvrete'] >= 20.200000 && feature.properties['Taux_de_pauvrete'] <= 29.500000 ) {
                 return {
-                pane: 'pane_Tauxdepauvret_5',
+                pane: 'pane_Tauxdepauvret_6',
                 opacity: 1,
                 color: 'rgba(247,247,247,1.0)',
                 dashArray: '',
@@ -419,30 +548,30 @@
             }
             }
         }
-        map.createPane('pane_Tauxdepauvret_5');
-        map.getPane('pane_Tauxdepauvret_5').style.zIndex = 405;
-        map.getPane('pane_Tauxdepauvret_5').style['mix-blend-mode'] = 'normal';
-        var layer_Tauxdepauvret_5 = new L.geoJson(json_Tauxdepauvret_5, {
+        map.createPane('pane_Tauxdepauvret_6');
+        map.getPane('pane_Tauxdepauvret_6').style.zIndex = 406;
+        map.getPane('pane_Tauxdepauvret_6').style['mix-blend-mode'] = 'normal';
+        var layer_Tauxdepauvret_6 = new L.geoJson(json_Tauxdepauvret_6, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Tauxdepauvret_5',
-            layerName: 'layer_Tauxdepauvret_5',
-            pane: 'pane_Tauxdepauvret_5',
-            onEachFeature: pop_Tauxdepauvret_5,
-            style: style_Tauxdepauvret_5_0,
+            dataVar: 'json_Tauxdepauvret_6',
+            layerName: 'layer_Tauxdepauvret_6',
+            pane: 'pane_Tauxdepauvret_6',
+            onEachFeature: pop_Tauxdepauvret_6,
+            style: style_Tauxdepauvret_6_0,
         });
-        bounds_group.addLayer(layer_Tauxdepauvret_5);
-        map.addLayer(layer_Tauxdepauvret_5);
-        function pop_Communescouvertesparuneaidealimentaire_6(feature, layer) {
+        bounds_group.addLayer(layer_Tauxdepauvret_6);
+        map.addLayer(layer_Tauxdepauvret_6);
+        function pop_Communescouvertesparuneaidealimentaire_7(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
-                        <td class="visible-with-data" id="BA81 - Communes couvertes - Feuille 1_Commune" colspan="2"><strong>Commune couverte</strong><br />' + (feature.properties['BA81 - Communes couvertes - Feuille 1_Commune'] !== null ? autolinker.link(String(feature.properties['BA81 - Communes couvertes - Feuille 1_Commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Commune" colspan="2"><strong>Commune</strong><br />' + (feature.properties['Commune'] !== null ? autolinker.link(String(feature.properties['Commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="BA81 - Communes couvertes - Feuille 1_Associations" colspan="2"><strong>Associations</strong><br />' + (feature.properties['BA81 - Communes couvertes - Feuille 1_Associations'] !== null ? autolinker.link(String(feature.properties['BA81 - Communes couvertes - Feuille 1_Associations']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Associations" colspan="2"><strong>Associations</strong><br />' + (feature.properties['Associations'] !== null ? autolinker.link(String(feature.properties['Associations']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                     <tr>\
-                        <td class="visible-with-data" id="BA81 - Communes couvertes - Feuille 1_Dispositif" colspan="2"><strong>Dispositif</strong><br />' + (feature.properties['BA81 - Communes couvertes - Feuille 1_Dispositif'] !== null ? autolinker.link(String(feature.properties['BA81 - Communes couvertes - Feuille 1_Dispositif']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                        <td class="visible-with-data" id="Dispositif" colspan="2"><strong>Dispositif</strong><br />' + (feature.properties['Dispositif'] !== null ? autolinker.link(String(feature.properties['Dispositif']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
                     </tr>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -452,9 +581,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Communescouvertesparuneaidealimentaire_6_0() {
+        function style_Communescouvertesparuneaidealimentaire_7_0() {
             return {
-                pane: 'pane_Communescouvertesparuneaidealimentaire_6',
+                pane: 'pane_Communescouvertesparuneaidealimentaire_7',
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
                 dashArray: '',
@@ -463,25 +592,133 @@
                 weight: 1.0, 
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(114,155,111,1.0)',
+                fillColor: 'rgba(133,182,111,1.0)',
                 interactive: true,
             }
         }
-        map.createPane('pane_Communescouvertesparuneaidealimentaire_6');
-        map.getPane('pane_Communescouvertesparuneaidealimentaire_6').style.zIndex = 406;
-        map.getPane('pane_Communescouvertesparuneaidealimentaire_6').style['mix-blend-mode'] = 'normal';
-        var layer_Communescouvertesparuneaidealimentaire_6 = new L.geoJson(json_Communescouvertesparuneaidealimentaire_6, {
+        map.createPane('pane_Communescouvertesparuneaidealimentaire_7');
+        map.getPane('pane_Communescouvertesparuneaidealimentaire_7').style.zIndex = 407;
+        map.getPane('pane_Communescouvertesparuneaidealimentaire_7').style['mix-blend-mode'] = 'normal';
+        var layer_Communescouvertesparuneaidealimentaire_7 = new L.geoJson(json_Communescouvertesparuneaidealimentaire_7, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Communescouvertesparuneaidealimentaire_6',
-            layerName: 'layer_Communescouvertesparuneaidealimentaire_6',
-            pane: 'pane_Communescouvertesparuneaidealimentaire_6',
-            onEachFeature: pop_Communescouvertesparuneaidealimentaire_6,
-            style: style_Communescouvertesparuneaidealimentaire_6_0,
+            dataVar: 'json_Communescouvertesparuneaidealimentaire_7',
+            layerName: 'layer_Communescouvertesparuneaidealimentaire_7',
+            pane: 'pane_Communescouvertesparuneaidealimentaire_7',
+            onEachFeature: pop_Communescouvertesparuneaidealimentaire_7,
+            style: style_Communescouvertesparuneaidealimentaire_7_0,
         });
-        bounds_group.addLayer(layer_Communescouvertesparuneaidealimentaire_6);
-        map.addLayer(layer_Communescouvertesparuneaidealimentaire_6);
-        function pop_Associationspartenaires_7(feature, layer) {
+        bounds_group.addLayer(layer_Communescouvertesparuneaidealimentaire_7);
+        map.addLayer(layer_Communescouvertesparuneaidealimentaire_7);
+        function pop_RestosduCoeur_8(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="Association" colspan="2"><strong>Association</strong><br />' + (feature.properties['Association'] !== null ? autolinker.link(String(feature.properties['Association']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Adresse de distribution" colspan="2"><strong>Adresse de distribution</strong><br />' + (feature.properties['Adresse de distribution'] !== null ? autolinker.link(String(feature.properties['Adresse de distribution']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Ville'] !== null ? autolinker.link(String(feature.properties['Ville']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['CP'] !== null ? autolinker.link(String(feature.properties['CP']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_RestosduCoeur_8_0() {
+            return {
+                pane: 'pane_RestosduCoeur_8',
+        rotationAngle: 0.0,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/RestosduCoeur_8.svg',
+            iconSize: [16.72, 16.72]
+        }),
+                interactive: true,
+            }
+        }
+        map.createPane('pane_RestosduCoeur_8');
+        map.getPane('pane_RestosduCoeur_8').style.zIndex = 408;
+        map.getPane('pane_RestosduCoeur_8').style['mix-blend-mode'] = 'normal';
+        var layer_RestosduCoeur_8 = new L.geoJson(json_RestosduCoeur_8, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_RestosduCoeur_8',
+            layerName: 'layer_RestosduCoeur_8',
+            pane: 'pane_RestosduCoeur_8',
+            onEachFeature: pop_RestosduCoeur_8,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.marker(latlng, style_RestosduCoeur_8_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_RestosduCoeur_8);
+        map.addLayer(layer_RestosduCoeur_8);
+        function pop_SecoursPopulaire_9(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td class="visible-with-data" id="Association" colspan="2"><strong>Association</strong><br />' + (feature.properties['Association'] !== null ? autolinker.link(String(feature.properties['Association']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td class="visible-with-data" id="Adresse de distribution" colspan="2"><strong>Adresse de distribution</strong><br />' + (feature.properties['Adresse de distribution'] !== null ? autolinker.link(String(feature.properties['Adresse de distribution']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['Ville'] !== null ? autolinker.link(String(feature.properties['Ville']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['CP'] !== null ? autolinker.link(String(feature.properties['CP']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_SecoursPopulaire_9_0() {
+            return {
+                pane: 'pane_SecoursPopulaire_9',
+        rotationAngle: 0.0,
+        rotationOrigin: 'center center',
+        icon: L.icon({
+            iconUrl: 'markers/SecoursPopulaire_9.svg',
+            iconSize: [16.72, 16.72]
+        }),
+                interactive: true,
+            }
+        }
+        map.createPane('pane_SecoursPopulaire_9');
+        map.getPane('pane_SecoursPopulaire_9').style.zIndex = 409;
+        map.getPane('pane_SecoursPopulaire_9').style['mix-blend-mode'] = 'normal';
+        var layer_SecoursPopulaire_9 = new L.geoJson(json_SecoursPopulaire_9, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_SecoursPopulaire_9',
+            layerName: 'layer_SecoursPopulaire_9',
+            pane: 'pane_SecoursPopulaire_9',
+            onEachFeature: pop_SecoursPopulaire_9,
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.marker(latlng, style_SecoursPopulaire_9_0(feature));
+            },
+        });
+        bounds_group.addLayer(layer_SecoursPopulaire_9);
+        map.addLayer(layer_SecoursPopulaire_9);
+        function pop_Associationspartenaires_10(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td class="visible-with-data" id="Association" colspan="2"><strong>Association</strong><br />' + (feature.properties['Association'] !== null ? autolinker.link(String(feature.properties['Association']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -509,9 +746,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Associationspartenaires_7_0() {
+        function style_Associationspartenaires_10_0() {
             return {
-                pane: 'pane_Associationspartenaires_7',
+                pane: 'pane_Associationspartenaires_10',
                 radius: 4.0,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
@@ -525,27 +762,27 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_Associationspartenaires_7');
-        map.getPane('pane_Associationspartenaires_7').style.zIndex = 407;
-        map.getPane('pane_Associationspartenaires_7').style['mix-blend-mode'] = 'normal';
-        var layer_Associationspartenaires_7 = new L.geoJson(json_Associationspartenaires_7, {
+        map.createPane('pane_Associationspartenaires_10');
+        map.getPane('pane_Associationspartenaires_10').style.zIndex = 410;
+        map.getPane('pane_Associationspartenaires_10').style['mix-blend-mode'] = 'normal';
+        var layer_Associationspartenaires_10 = new L.geoJson(json_Associationspartenaires_10, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Associationspartenaires_7',
-            layerName: 'layer_Associationspartenaires_7',
-            pane: 'pane_Associationspartenaires_7',
-            onEachFeature: pop_Associationspartenaires_7,
+            dataVar: 'json_Associationspartenaires_10',
+            layerName: 'layer_Associationspartenaires_10',
+            pane: 'pane_Associationspartenaires_10',
+            onEachFeature: pop_Associationspartenaires_10,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_Associationspartenaires_7_0(feature));
+                return L.circleMarker(latlng, style_Associationspartenaires_10_0(feature));
             },
         });
-        bounds_group.addLayer(layer_Associationspartenaires_7);
-        map.addLayer(layer_Associationspartenaires_7);
-        function pop_Secourscatholique_8(feature, layer) {
+        bounds_group.addLayer(layer_Associationspartenaires_10);
+        map.addLayer(layer_Associationspartenaires_10);
+        function pop_Secourscatholique_11(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td class="visible-with-data" id="Association" colspan="2"><strong>Association</strong><br />' + (feature.properties['Association'] !== null ? autolinker.link(String(feature.properties['Association']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -573,9 +810,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Secourscatholique_8_0() {
+        function style_Secourscatholique_11_0() {
             return {
-                pane: 'pane_Secourscatholique_8',
+                pane: 'pane_Secourscatholique_11',
                 radius: 4.0,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
@@ -589,27 +826,27 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_Secourscatholique_8');
-        map.getPane('pane_Secourscatholique_8').style.zIndex = 408;
-        map.getPane('pane_Secourscatholique_8').style['mix-blend-mode'] = 'normal';
-        var layer_Secourscatholique_8 = new L.geoJson(json_Secourscatholique_8, {
+        map.createPane('pane_Secourscatholique_11');
+        map.getPane('pane_Secourscatholique_11').style.zIndex = 411;
+        map.getPane('pane_Secourscatholique_11').style['mix-blend-mode'] = 'normal';
+        var layer_Secourscatholique_11 = new L.geoJson(json_Secourscatholique_11, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Secourscatholique_8',
-            layerName: 'layer_Secourscatholique_8',
-            pane: 'pane_Secourscatholique_8',
-            onEachFeature: pop_Secourscatholique_8,
+            dataVar: 'json_Secourscatholique_11',
+            layerName: 'layer_Secourscatholique_11',
+            pane: 'pane_Secourscatholique_11',
+            onEachFeature: pop_Secourscatholique_11,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_Secourscatholique_8_0(feature));
+                return L.circleMarker(latlng, style_Secourscatholique_11_0(feature));
             },
         });
-        bounds_group.addLayer(layer_Secourscatholique_8);
-        map.addLayer(layer_Secourscatholique_8);
-        function pop_Croixrouge_9(feature, layer) {
+        bounds_group.addLayer(layer_Secourscatholique_11);
+        map.addLayer(layer_Secourscatholique_11);
+        function pop_Croixrouge_12(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td class="visible-with-data" id="Association" colspan="2"><strong>Association</strong><br />' + (feature.properties['Association'] !== null ? autolinker.link(String(feature.properties['Association']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -637,9 +874,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Croixrouge_9_0() {
+        function style_Croixrouge_12_0() {
             return {
-                pane: 'pane_Croixrouge_9',
+                pane: 'pane_Croixrouge_12',
                 radius: 4.0,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
@@ -653,27 +890,27 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_Croixrouge_9');
-        map.getPane('pane_Croixrouge_9').style.zIndex = 409;
-        map.getPane('pane_Croixrouge_9').style['mix-blend-mode'] = 'normal';
-        var layer_Croixrouge_9 = new L.geoJson(json_Croixrouge_9, {
+        map.createPane('pane_Croixrouge_12');
+        map.getPane('pane_Croixrouge_12').style.zIndex = 412;
+        map.getPane('pane_Croixrouge_12').style['mix-blend-mode'] = 'normal';
+        var layer_Croixrouge_12 = new L.geoJson(json_Croixrouge_12, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Croixrouge_9',
-            layerName: 'layer_Croixrouge_9',
-            pane: 'pane_Croixrouge_9',
-            onEachFeature: pop_Croixrouge_9,
+            dataVar: 'json_Croixrouge_12',
+            layerName: 'layer_Croixrouge_12',
+            pane: 'pane_Croixrouge_12',
+            onEachFeature: pop_Croixrouge_12,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_Croixrouge_9_0(feature));
+                return L.circleMarker(latlng, style_Croixrouge_12_0(feature));
             },
         });
-        bounds_group.addLayer(layer_Croixrouge_9);
-        map.addLayer(layer_Croixrouge_9);
-        function pop_Dpartement_10(feature, layer) {
+        bounds_group.addLayer(layer_Croixrouge_12);
+        map.addLayer(layer_Croixrouge_12);
+        function pop_Dpartement_13(feature, layer) {
             var popupContent = '<table>\
                 </table>';
             var content = removeEmptyRowsFromPopupContent(popupContent, feature);
@@ -683,9 +920,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Dpartement_10_0() {
+        function style_Dpartement_13_0() {
             return {
-                pane: 'pane_Dpartement_10',
+                pane: 'pane_Dpartement_13',
                 opacity: 1,
                 color: 'rgba(228,26,28,1.0)',
                 dashArray: '',
@@ -696,21 +933,21 @@
                 interactive: false,
             }
         }
-        map.createPane('pane_Dpartement_10');
-        map.getPane('pane_Dpartement_10').style.zIndex = 410;
-        map.getPane('pane_Dpartement_10').style['mix-blend-mode'] = 'normal';
-        var layer_Dpartement_10 = new L.geoJson(json_Dpartement_10, {
+        map.createPane('pane_Dpartement_13');
+        map.getPane('pane_Dpartement_13').style.zIndex = 413;
+        map.getPane('pane_Dpartement_13').style['mix-blend-mode'] = 'normal';
+        var layer_Dpartement_13 = new L.geoJson(json_Dpartement_13, {
             attribution: '',
             interactive: false,
-            dataVar: 'json_Dpartement_10',
-            layerName: 'layer_Dpartement_10',
-            pane: 'pane_Dpartement_10',
-            onEachFeature: pop_Dpartement_10,
-            style: style_Dpartement_10_0,
+            dataVar: 'json_Dpartement_13',
+            layerName: 'layer_Dpartement_13',
+            pane: 'pane_Dpartement_13',
+            onEachFeature: pop_Dpartement_13,
+            style: style_Dpartement_13_0,
         });
-        bounds_group.addLayer(layer_Dpartement_10);
-        map.addLayer(layer_Dpartement_10);
-        function pop_Antennes_11(feature, layer) {
+        bounds_group.addLayer(layer_Dpartement_13);
+        map.addLayer(layer_Dpartement_13);
+        function pop_Antennes_14(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2"><strong>fid</strong><br />' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -729,9 +966,9 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Antennes_11_0() {
+        function style_Antennes_14_0() {
             return {
-                pane: 'pane_Antennes_11',
+                pane: 'pane_Antennes_14',
                 radius: 5.2,
                 opacity: 1,
                 color: 'rgba(35,35,35,1.0)',
@@ -745,27 +982,27 @@
                 interactive: true,
             }
         }
-        map.createPane('pane_Antennes_11');
-        map.getPane('pane_Antennes_11').style.zIndex = 411;
-        map.getPane('pane_Antennes_11').style['mix-blend-mode'] = 'normal';
-        var layer_Antennes_11 = new L.geoJson(json_Antennes_11, {
+        map.createPane('pane_Antennes_14');
+        map.getPane('pane_Antennes_14').style.zIndex = 414;
+        map.getPane('pane_Antennes_14').style['mix-blend-mode'] = 'normal';
+        var layer_Antennes_14 = new L.geoJson(json_Antennes_14, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Antennes_11',
-            layerName: 'layer_Antennes_11',
-            pane: 'pane_Antennes_11',
-            onEachFeature: pop_Antennes_11,
+            dataVar: 'json_Antennes_14',
+            layerName: 'layer_Antennes_14',
+            pane: 'pane_Antennes_14',
+            onEachFeature: pop_Antennes_14,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.shapeMarker(latlng, style_Antennes_11_0(feature));
+                return L.shapeMarker(latlng, style_Antennes_14_0(feature));
             },
         });
-        bounds_group.addLayer(layer_Antennes_11);
-        map.addLayer(layer_Antennes_11);
-        function pop_BA81_12(feature, layer) {
+        bounds_group.addLayer(layer_Antennes_14);
+        map.addLayer(layer_Antennes_14);
+        function pop_BA81_15(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td class="visible-with-data" id="BANQUES ALIMENTAIRES" colspan="2"><strong>BANQUES ALIMENTAIRES</strong><br />' + (feature.properties['BANQUES ALIMENTAIRES'] !== null ? autolinker.link(String(feature.properties['BANQUES ALIMENTAIRES']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -781,48 +1018,51 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_BA81_12_0() {
+        function style_BA81_15_0() {
             return {
-                pane: 'pane_BA81_12',
+                pane: 'pane_BA81_15',
         rotationAngle: 0.0,
         rotationOrigin: 'center center',
         icon: L.icon({
-            iconUrl: 'markers/BA81_12.svg',
+            iconUrl: 'markers/BA81_15.svg',
             iconSize: [16.72, 16.72]
         }),
                 interactive: true,
             }
         }
-        map.createPane('pane_BA81_12');
-        map.getPane('pane_BA81_12').style.zIndex = 412;
-        map.getPane('pane_BA81_12').style['mix-blend-mode'] = 'normal';
-        var layer_BA81_12 = new L.geoJson(json_BA81_12, {
+        map.createPane('pane_BA81_15');
+        map.getPane('pane_BA81_15').style.zIndex = 415;
+        map.getPane('pane_BA81_15').style['mix-blend-mode'] = 'normal';
+        var layer_BA81_15 = new L.geoJson(json_BA81_15, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_BA81_12',
-            layerName: 'layer_BA81_12',
-            pane: 'pane_BA81_12',
-            onEachFeature: pop_BA81_12,
+            dataVar: 'json_BA81_15',
+            layerName: 'layer_BA81_15',
+            pane: 'pane_BA81_15',
+            onEachFeature: pop_BA81_15,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.marker(latlng, style_BA81_12_0(feature));
+                return L.marker(latlng, style_BA81_15_0(feature));
             },
         });
-        bounds_group.addLayer(layer_BA81_12);
-        map.addLayer(layer_BA81_12);
+        bounds_group.addLayer(layer_BA81_15);
+        map.addLayer(layer_BA81_15);
         var overlaysTree = [
-            {label: '<img src="legend/BA81_12.png" /> BA81', layer: layer_BA81_12},
-            {label: '<img src="legend/Antennes_11.png" /> Antennes', layer: layer_Antennes_11},
-            {label: '<img src="legend/Dpartement_10.png" /> Département', layer: layer_Dpartement_10},
-            {label: '<img src="legend/Croixrouge_9.png" /> Croix rouge', layer: layer_Croixrouge_9},
-            {label: '<img src="legend/Secourscatholique_8.png" /> Secours catholique', layer: layer_Secourscatholique_8},
-            {label: '<img src="legend/Associationspartenaires_7.png" /> Associations partenaires ', layer: layer_Associationspartenaires_7},
-            {label: '<img src="legend/Communescouvertesparuneaidealimentaire_6.png" /> Communes couvertes par une aide alimentaire', layer: layer_Communescouvertesparuneaidealimentaire_6},
-            {label: 'Taux de pauvreté<br /><table><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_5_590.png" /></td><td>5 - 9</td></tr><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_5_91261.png" /></td><td>9 - 12,6</td></tr><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_5_1261612.png" /></td><td>12,6 - 16,1</td></tr><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_5_1612023.png" /></td><td>16,1 - 20,2</td></tr><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_5_2022954.png" /></td><td>20,2 - 29,5</td></tr></table>', layer: layer_Tauxdepauvret_5},
-            {label: 'Indice de précarité alimentaire<br /><table><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_4_1Leplusbas0.png" /></td><td>1 - Le plus bas</td></tr><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_4_2Bas1.png" /></td><td>2 - Bas</td></tr><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_4_3Moyen2.png" /></td><td>3 - Moyen</td></tr><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_4_4Elevé3.png" /></td><td>4 - Elevé</td></tr><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_4_5Leplusélevé4.png" /></td><td>5 - Le plus élevé</td></tr></table>', layer: layer_Indicedeprcaritalimentaire_4},
+            {label: '<img src="legend/BA81_15.png" /> BA81', layer: layer_BA81_15},
+            {label: '<img src="legend/Antennes_14.png" /> Antennes', layer: layer_Antennes_14},
+            {label: '<img src="legend/Dpartement_13.png" /> Département', layer: layer_Dpartement_13},
+            {label: '<img src="legend/Croixrouge_12.png" /> Croix rouge', layer: layer_Croixrouge_12},
+            {label: '<img src="legend/Secourscatholique_11.png" /> Secours catholique', layer: layer_Secourscatholique_11},
+            {label: '<img src="legend/Associationspartenaires_10.png" /> Associations partenaires ', layer: layer_Associationspartenaires_10},
+            {label: '<img src="legend/SecoursPopulaire_9.png" /> Secours Populaire', layer: layer_SecoursPopulaire_9},
+            {label: '<img src="legend/RestosduCoeur_8.png" /> Restos du Coeur', layer: layer_RestosduCoeur_8},
+            {label: '<img src="legend/Communescouvertesparuneaidealimentaire_7.png" /> Communes couvertes par une aide alimentaire', layer: layer_Communescouvertesparuneaidealimentaire_7},
+            {label: 'Taux de pauvreté<br /><table><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_6_590.png" /></td><td>5 - 9</td></tr><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_6_91261.png" /></td><td>9 - 12,6</td></tr><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_6_1261612.png" /></td><td>12,6 - 16,1</td></tr><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_6_1612023.png" /></td><td>16,1 - 20,2</td></tr><tr><td style="text-align: center;"><img src="legend/Tauxdepauvret_6_2022954.png" /></td><td>20,2 - 29,5</td></tr></table>', layer: layer_Tauxdepauvret_6},
+            {label: 'Indice de précarité alimentaire<br /><table><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_5_1Leplusbas0.png" /></td><td>1 - Le plus bas</td></tr><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_5_2Bas1.png" /></td><td>2 - Bas</td></tr><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_5_3Moyen2.png" /></td><td>3 - Moyen</td></tr><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_5_4Elevé3.png" /></td><td>4 - Elevé</td></tr><tr><td style="text-align: center;"><img src="legend/Indicedeprcaritalimentaire_5_5Leplusélevé4.png" /></td><td>5 - Le plus élevé</td></tr></table>', layer: layer_Indicedeprcaritalimentaire_5},
+            {label: 'Densité communale<br /><table><tr><td style="text-align: center;"><img src="legend/Densitcommunale_4_2Centresurbainsintermédiaires0.png" /></td><td>2 - Centres urbains intermédiaires</td></tr><tr><td style="text-align: center;"><img src="legend/Densitcommunale_4_3Petitesvilles1.png" /></td><td>3 - Petites villes</td></tr><tr><td style="text-align: center;"><img src="legend/Densitcommunale_4_4Ceinturesurbaines2.png" /></td><td>4 - Ceintures urbaines</td></tr><tr><td style="text-align: center;"><img src="legend/Densitcommunale_4_5Bourgsruraux3.png" /></td><td>5 - Bourgs ruraux</td></tr><tr><td style="text-align: center;"><img src="legend/Densitcommunale_4_6Ruralàhabitatdispersé4.png" /></td><td>6 - Rural à habitat dispersé</td></tr><tr><td style="text-align: center;"><img src="legend/Densitcommunale_4_7Ruralàhabitattrèsdispersé5.png" /></td><td>7 - Rural à habitat très dispersé</td></tr></table>', layer: layer_Densitcommunale_4},
             {label: '<img src="legend/EPCI_3.png" /> EPCI', layer: layer_EPCI_3},
             {label: '<img src="legend/Rgion_2.png" /> Région', layer: layer_Rgion_2},
             {label: '<img src="legend/Communes_1.png" /> Communes', layer: layer_Communes_1},
@@ -888,6 +1128,13 @@
             }  
         });       
         setBounds();
+        map.addControl(new L.Control.Search({
+            layer: layer_Communes_1,
+            initial: false,
+            hideMarkerOnCollapse: true,
+            propertyName: 'NOM'}));
+        document.getElementsByClassName('search-button')[0].className +=
+         ' fa fa-binoculars';
         </script>
     </body>
 </html>
